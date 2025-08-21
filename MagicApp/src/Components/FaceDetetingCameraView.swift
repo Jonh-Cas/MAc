@@ -171,6 +171,9 @@ class FaceDetectionViewModel: NSObject, ObservableObject,
     }
 }
 
+
+
+
 // MARK: - Vista de Preview
 class PreviewView: UIView {
     override class var layerClass: AnyClass {
