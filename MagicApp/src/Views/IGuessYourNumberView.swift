@@ -1,0 +1,109 @@
+//
+//  IGuessYourNumber.swift
+//  MagicApp
+//
+//  Created by Jonathan Casillas on 26/05/25.
+//
+
+import SwiftUI
+
+struct IGuessYourNumberView: View {
+    
+    @StateObject var viewModel = IGuessYourNumberViewModel()
+    let size = FrameSize()
+    
+    let greedTwoColumns: [GridItem] = [
+        GridItem(.flexible()),
+        GridItem(.flexible())
+    ]
+    
+    let greedThreeColumns: [GridItem] = [
+        GridItem(.flexible()),
+        GridItem(.flexible()),
+        GridItem(.flexible())
+        
+    ]
+    
+    var body: some View {
+            GeometryReader { proxy in
+                Image("background")
+                    .scaledToFit()
+                    .ignoresSafeArea(.keyboard)
+            
+            VStack {
+                    Text("1.- Elige el rango de números en el que se encuentra el número mágico")
+                    .font(.system(size: 20))
+                        .fontWeight(.bold)
+                        .foregroundColor(.white)
+                        .lineLimit(nil)
+                        .multilineTextAlignment(.leading)
+                        .truncationMode(.tail)
+                
+                TextInput(
+                    text: $viewModel.text,
+                    placeholder: "Ultimo numero que puedes elegir",
+                    keyboardType: .asciiCapableNumberPad
+                )
+                    .frame( maxWidth: .infinity, maxHeight: 50 )
+                    .padding(.top, 20)
+                    .onChange(of: viewModel.text ) { newValue, transaction in
+                        viewModel.text = viewModel.filterLettersAndSpecilaChars(text: newValue)
+                    }
+                
+                Button {
+                    viewModel.actionButton()
+                } label: {
+                   Text("Crear plantillas")
+                        .font(.system(size: 20))
+                        .fontWeight(.bold)
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity, maxHeight: 50 )
+                }
+                .background(Color.blue)
+                .frame( maxWidth: size.width * 0.8, maxHeight: 50 )
+                .cornerRadius(10)
+                .padding(.top, 20)
+                
+                if !viewModel.arrayNumbers.isEmpty {
+                    LazyHGrid(rows: greedThreeColumns ) {
+                        ForEach(viewModel.arrayNumbers, id: \.self) { number in
+                           VStack {
+                               Button {
+                                   
+                               } label: {
+                                   VStack {
+                                   Text("Plantilla \(number + 1)")
+                                       .foregroundStyle(Color(hex: "#000000"))
+                                       .padding(.all, 6)
+                                   }
+                                   //MARK: IF para cuando seleccionen la plantilla
+                                   Text("⭐️")
+                                       .foregroundStyle(Color(hex: "#FFD700"))
+                                       .font(.system(size: 20))
+                                       .padding(.all, 6)
+                                       
+                               }
+                           }
+                           .background(.white)
+                           .cornerRadius(10)
+                          
+                        }
+
+                    }
+                    .padding(.top, 20)
+                }
+                
+                
+            }
+            .frame( maxWidth: size.width, maxHeight: size.height, alignment: .top )
+            .safeAreaPadding(.top, 100)
+            .padding(.all, 20)
+            .ignoresSafeArea(.keyboard)
+           
+        }.ignoresSafeArea()
+    }
+}
+
+#Preview {
+    IGuessYourNumberView()
+}

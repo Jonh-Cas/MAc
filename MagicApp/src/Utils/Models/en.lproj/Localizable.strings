@@ -1,0 +1,19 @@
+/* 
+  Localizable.strings
+  MagicApp
+
+  Created by Jonathan Casillas on 26/05/25.
+  
+*/
+// MARK: Descriptions
+"descMagicApp" = "Magic App";
+"descWelcomeToMagic" = "Bienvenido a Magic App";
+"descSwiftUIMagic" = "SwiftUI Magic";
+"descSelectOption" = "Elige una opción";
+"descMindNumber" = "Adivino tu número";
+"descFacedetection" = "Detectar rostro";
+
+
+// MARK: Words
+"wdStart" = "Iniciar";
+"wdPoker" = "Poker";

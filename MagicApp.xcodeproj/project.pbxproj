@@ -10,9 +10,22 @@
 		D3E05E442DE405BA006E824B /* MagicApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MagicApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		D3D3B0962E56DE6F00C7F7A1 /* Exceptions for "MagicApp" folder in "MagicApp" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = D3E05E432DE405BA006E824B /* MagicApp */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		D3E05E462DE405BA006E824B /* MagicApp */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				D3D3B0962E56DE6F00C7F7A1 /* Exceptions for "MagicApp" folder in "MagicApp" target */,
+			);
 			path = MagicApp;
 			sourceTree = "<group>";
 		};
@@ -256,6 +269,9 @@
 				DEVELOPMENT_TEAM = 75AZPU37SG;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MagicApp/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "La app necesita usar la cámara para detectar rostros.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "La app necesita usar el micrófono.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -284,6 +300,9 @@
 				DEVELOPMENT_TEAM = 75AZPU37SG;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MagicApp/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "La app necesita usar la cámara para detectar rostros.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "La app necesita usar el micrófono.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
