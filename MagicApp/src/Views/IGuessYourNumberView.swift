@@ -103,7 +103,7 @@ struct IGuessYourNumberView: View {
         }.ignoresSafeArea()
         .sheet(isPresented: $viewModel.isNumberPickerPresented, onDismiss: viewModel.closeNumberPicker) {
             NumberPickerSheet(
-                range: viewModel.pickerRange,
+                numbers: viewModel.activeTemplate.map { viewModel.numbers(for: $0) } ?? [],
                 onAnswer: viewModel.answer,
                 onClose: viewModel.closeNumberPicker
             )

@@ -7,7 +7,7 @@ import SwiftUI
 
 struct NumberPickerSheet: View {
 
-    let range: ClosedRange<Int>
+    let numbers: [Int]
     let onAnswer: (Bool) -> Void
     let onClose: () -> Void
 
@@ -28,7 +28,7 @@ struct NumberPickerSheet: View {
             }
 
             LazyVGrid(columns: columns, spacing: 12) {
-                ForEach(Array(range), id: \.self) { number in
+                ForEach(numbers, id: \.self) { number in
                     Text("\(number)")
                         .font(.system(size: 20))
                         .fontWeight(.bold)
@@ -64,7 +64,7 @@ struct NumberPickerSheet: View {
 
 #Preview {
     NumberPickerSheet(
-        range: 1...20,
+        numbers: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19],
         onAnswer: { _ in },
         onClose: {}
     )
