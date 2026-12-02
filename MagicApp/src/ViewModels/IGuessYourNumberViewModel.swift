@@ -79,6 +79,12 @@ extension IGuessYourNumberView {
             isResultPresented = true
         }
 
+        // Limpia respuestas y resultado para el siguiente espectador. Mantiene hojas, maxNumber y text.
+        func resetForNextSpectator() {
+            templateAnswers = [:]
+            guessedNumber = nil
+        }
+
         // Números de 1...maxNumber con el bit `template` encendido, en orden ascendente.
         func numbers(for template: Int) -> [Int] {
             guard maxNumber >= 1 else { return [] }
