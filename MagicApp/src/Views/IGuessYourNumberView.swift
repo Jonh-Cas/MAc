@@ -65,23 +65,23 @@ struct IGuessYourNumberView: View {
                 .padding(.top, 20)
                 
                 if !viewModel.arrayNumbers.isEmpty {
-                    LazyHGrid(rows: greedThreeColumns ) {
+                    LazyVGrid(columns: greedThreeColumns ) {
                         ForEach(viewModel.arrayNumbers, id: \.self) { number in
                            VStack {
                                Button {
                                    viewModel.openNumberPicker(for: number)
                                } label: {
                                    VStack {
-                                   Text("Plantilla \(number + 1)")
+                                   Text("Hoja \(number + 1)")
                                        .foregroundStyle(Color(hex: "#000000"))
                                        .padding(.all, 6)
                                    }
-                                   //MARK: IF para cuando seleccionen la plantilla
-                                   Text("⭐️")
-                                       .foregroundStyle(Color(hex: "#FFD700"))
-                                       .font(.system(size: 20))
-                                       .padding(.all, 6)
-                                       
+                                   if viewModel.templateNumbers[number] != nil {
+                                       Text("⭐️")
+                                           .foregroundStyle(Color(hex: "#FFD700"))
+                                           .font(.system(size: 20))
+                                           .padding(.all, 6)
+                                   }
                                }
                            }
                            .background(.white)
