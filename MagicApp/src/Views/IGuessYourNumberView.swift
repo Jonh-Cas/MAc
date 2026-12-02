@@ -124,6 +124,16 @@ struct IGuessYourNumberView: View {
                 onClose: viewModel.closeNumberPicker
             )
         }
+        .alert(
+            viewModel.guessedNumber.map { "¡Tu número es \($0)!" } ?? "Algo no cuadra",
+            isPresented: $viewModel.isResultPresented
+        ) {
+            Button("OK") {}
+        } message: {
+            if viewModel.guessedNumber == nil {
+                Text("Revisa tus respuestas.")
+            }
+        }
     }
 }
 
