@@ -104,8 +104,7 @@ struct IGuessYourNumberView: View {
         .sheet(isPresented: $viewModel.isNumberPickerPresented, onDismiss: viewModel.closeNumberPicker) {
             NumberPickerSheet(
                 range: viewModel.pickerRange,
-                selectedNumber: viewModel.activeTemplate.flatMap { viewModel.templateNumbers[$0] },
-                onSelect: viewModel.selectNumber,
+                onAnswer: viewModel.answer,
                 onClose: viewModel.closeNumberPicker
             )
         }

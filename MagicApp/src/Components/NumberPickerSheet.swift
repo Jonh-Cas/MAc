@@ -8,8 +8,7 @@ import SwiftUI
 struct NumberPickerSheet: View {
 
     let range: ClosedRange<Int>
-    let selectedNumber: Int?
-    let onSelect: (Int) -> Void
+    let onAnswer: (Bool) -> Void
     let onClose: () -> Void
 
     private let columns: [GridItem] = Array(repeating: GridItem(.flexible()), count: 5)
@@ -17,9 +16,10 @@ struct NumberPickerSheet: View {
     var body: some View {
         VStack(spacing: 20) {
             HStack {
-                Text("Elige un número")
+                Text("¿Está tu número en esta hoja?")
                     .font(.system(size: 20))
                     .fontWeight(.bold)
+                    .multilineTextAlignment(.leading)
                 Spacer()
                 Button("Cerrar") {
                     onClose()
@@ -29,32 +29,43 @@ struct NumberPickerSheet: View {
 
             LazyVGrid(columns: columns, spacing: 12) {
                 ForEach(Array(range), id: \.self) { number in
-                    let isSelected = number == selectedNumber
-                    Button {
-                        onSelect(number)
-                    } label: {
-                        Text("\(number)")
-                            .font(.system(size: 20))
-                            .fontWeight(.bold)
-                            .foregroundStyle(isSelected ? .white : .black)
-                            .frame(maxWidth: .infinity, minHeight: 50)
-                            .background(isSelected ? Color.blue : Color(hex: "#E5E5EA"))
-                            .cornerRadius(10)
-                    }
+                    Text("\(number)")
+                        .font(.system(size: 20))
+                        .fontWeight(.bold)
+                        .foregroundStyle(.black)
+                        .frame(maxWidth: .infinity, minHeight: 50)
+                        .background(Color(hex: "#E5E5EA"))
+                        .cornerRadius(10)
                 }
+            }
+
+            HStack(spacing: 12) {
+                answerButton(title: "Sí", color: .green) { onAnswer(true) }
+                answerButton(title: "No", color: .red) { onAnswer(false) }
             }
 
             Spacer()
         }
         .padding(20)
     }
+
+    private func answerButton(title: String, color: Color, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 20))
+                .fontWeight(.bold)
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity, minHeight: 50)
+                .background(color)
+                .cornerRadius(10)
+        }
+    }
 }
 
 #Preview {
     NumberPickerSheet(
         range: 1...20,
-        selectedNumber: 7,
-        onSelect: { _ in },
+        onAnswer: { _ in },
         onClose: {}
     )
 }
