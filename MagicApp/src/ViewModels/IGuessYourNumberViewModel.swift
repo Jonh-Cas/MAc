@@ -22,7 +22,6 @@ extension IGuessYourNumberView {
         // Plantilla cuyo sheet está abierto. nil = ninguna.
         @Published var activeTemplate: Int? = nil
         @Published var isNumberPickerPresented: Bool = false
-        let pickerRange: ClosedRange<Int> = 1...20
         private let limitedText: Int = 3
         private var cancellables = Set<AnyCancellable>()
         
