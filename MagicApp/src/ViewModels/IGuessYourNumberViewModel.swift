@@ -17,6 +17,8 @@ extension IGuessYourNumberView {
         @Published var arrayNumbers: [Int] = []
         // Respuesta por hoja. Clave: índice de hoja. true = Sí, false = No. Sin clave = sin respuesta.
         @Published var templateAnswers: [Int: Bool] = [:]
+        // Máximo del truco, tomado del TextInput al presionar "Crear plantillas". 0 = sin hojas.
+        @Published var maxNumber: Int = 0
         // Plantilla cuyo sheet está abierto. nil = ninguna.
         @Published var activeTemplate: Int? = nil
         @Published var isNumberPickerPresented: Bool = false
@@ -43,8 +45,10 @@ extension IGuessYourNumberView {
         func actionButton() {
             arrayNumbers = []
             templateAnswers = [:]
+            maxNumber = 0
             if text.isEmpty { return }
             if Int(text) ?? 0 < 5 { return }
+            maxNumber = Int(text) ?? 0
             let number = Float(text) ?? 0
             let numbLog = log2(number)
 
@@ -54,6 +58,12 @@ extension IGuessYourNumberView {
                 for number in 0..<numberTemplates {
                     arrayNumbers.append( number )
                 }
+        }
+
+        // Números de 1...maxNumber con el bit `template` encendido, en orden ascendente.
+        func numbers(for template: Int) -> [Int] {
+            guard maxNumber >= 1 else { return [] }
+            return (1...maxNumber).filter { $0 & (1 << template) != 0 }
         }
 
         func openNumberPicker(for template: Int) {
