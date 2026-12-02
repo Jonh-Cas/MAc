@@ -101,6 +101,14 @@ struct IGuessYourNumberView: View {
             .ignoresSafeArea(.keyboard)
            
         }.ignoresSafeArea()
+        .sheet(isPresented: $viewModel.isNumberPickerPresented, onDismiss: viewModel.closeNumberPicker) {
+            NumberPickerSheet(
+                range: viewModel.pickerRange,
+                selectedNumber: viewModel.activeTemplate.flatMap { viewModel.templateNumbers[$0] },
+                onSelect: viewModel.selectNumber,
+                onClose: viewModel.closeNumberPicker
+            )
+        }
     }
 }
 
