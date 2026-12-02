@@ -69,7 +69,7 @@ struct IGuessYourNumberView: View {
                         ForEach(viewModel.arrayNumbers, id: \.self) { number in
                            VStack {
                                Button {
-                                   
+                                   viewModel.openNumberPicker(for: number)
                                } label: {
                                    VStack {
                                    Text("Plantilla \(number + 1)")

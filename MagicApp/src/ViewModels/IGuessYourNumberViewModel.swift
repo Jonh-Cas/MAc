@@ -15,6 +15,12 @@ extension IGuessYourNumberView {
         @Published var text: String = ""
         @Published var numberTemplates: Int = 0
         @Published var arrayNumbers: [Int] = []
+        // Número elegido por plantilla. Clave: índice de plantilla. Valor: número de pickerRange.
+        @Published var templateNumbers: [Int: Int] = [:]
+        // Plantilla cuyo sheet está abierto. nil = ninguna.
+        @Published var activeTemplate: Int? = nil
+        @Published var isNumberPickerPresented: Bool = false
+        let pickerRange: ClosedRange<Int> = 1...20
         private let limitedText: Int = 3
         private var cancellables = Set<AnyCancellable>()
         
@@ -36,6 +42,7 @@ extension IGuessYourNumberView {
         
         func actionButton() {
             arrayNumbers = []
+            templateNumbers = [:]
             if text.isEmpty { return }
             if Int(text) ?? 0 < 5 { return }
             let number = Float(text) ?? 0
@@ -48,7 +55,23 @@ extension IGuessYourNumberView {
                     arrayNumbers.append( number )
                 }
         }
-        
+
+        func openNumberPicker(for template: Int) {
+            activeTemplate = template
+            isNumberPickerPresented = true
+        }
+
+        func selectNumber(_ number: Int) {
+            guard let template = activeTemplate else { return }
+            templateNumbers[template] = number
+            closeNumberPicker()
+        }
+
+        func closeNumberPicker() {
+            isNumberPickerPresented = false
+            activeTemplate = nil
+        }
+
     }
     
 }
