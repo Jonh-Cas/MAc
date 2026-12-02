@@ -76,7 +76,7 @@ struct IGuessYourNumberView: View {
                                        .foregroundStyle(Color(hex: "#000000"))
                                        .padding(.all, 6)
                                    }
-                                   if viewModel.templateNumbers[number] != nil {
+                                   if viewModel.templateAnswers[number] == true {
                                        Text("⭐️")
                                            .foregroundStyle(Color(hex: "#FFD700"))
                                            .font(.system(size: 20))
