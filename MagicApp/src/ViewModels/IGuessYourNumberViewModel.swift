@@ -15,8 +15,6 @@ extension IGuessYourNumberView {
         @Published var text: String = ""
         @Published var numberTemplates: Int = 0
         @Published var arrayNumbers: [Int] = []
-        // Número elegido por plantilla. Clave: índice de plantilla. Valor: número de pickerRange.
-        @Published var templateNumbers: [Int: Int] = [:]
         // Respuesta por hoja. Clave: índice de hoja. true = Sí, false = No. Sin clave = sin respuesta.
         @Published var templateAnswers: [Int: Bool] = [:]
         // Plantilla cuyo sheet está abierto. nil = ninguna.
@@ -44,7 +42,6 @@ extension IGuessYourNumberView {
         
         func actionButton() {
             arrayNumbers = []
-            templateNumbers = [:]
             templateAnswers = [:]
             if text.isEmpty { return }
             if Int(text) ?? 0 < 5 { return }
@@ -62,12 +59,6 @@ extension IGuessYourNumberView {
         func openNumberPicker(for template: Int) {
             activeTemplate = template
             isNumberPickerPresented = true
-        }
-
-        func selectNumber(_ number: Int) {
-            guard let template = activeTemplate else { return }
-            templateNumbers[template] = number
-            closeNumberPicker()
         }
 
         func answer(_ isYes: Bool) {
