@@ -77,7 +77,7 @@ struct IGuessYourNumberView: View {
                                        .padding(.all, 6)
                                    }
                                    if viewModel.templateAnswers[number] == true {
-                                       Text("⭐️")
+                                       Image(systemName: "star.fill")
                                            .foregroundStyle(Color(hex: "#FFD700"))
                                            .font(.system(size: 20))
                                            .padding(.all, 6)
