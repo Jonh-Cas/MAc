@@ -129,6 +129,9 @@ struct IGuessYourNumberView: View {
             isPresented: $viewModel.isResultPresented
         ) {
             Button("OK") {}
+            Button("Nuevo espectador") {
+                viewModel.resetForNextSpectator()
+            }
         } message: {
             if viewModel.guessedNumber == nil {
                 Text("Revisa tus respuestas.")
