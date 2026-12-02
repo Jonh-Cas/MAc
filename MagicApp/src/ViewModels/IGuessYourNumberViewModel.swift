@@ -22,6 +22,10 @@ extension IGuessYourNumberView {
         // Plantilla cuyo sheet está abierto. nil = ninguna.
         @Published var activeTemplate: Int? = nil
         @Published var isNumberPickerPresented: Bool = false
+        // Resultado del último "Adivinar". nil = combinación inválida (0 o mayor que maxNumber).
+        @Published var guessedNumber: Int? = nil
+        // Controla la presentación del alert de resultado.
+        @Published var isResultPresented: Bool = false
         private let limitedText: Int = 3
         private var cancellables = Set<AnyCancellable>()
         
@@ -45,6 +49,8 @@ extension IGuessYourNumberView {
             arrayNumbers = []
             templateAnswers = [:]
             maxNumber = 0
+            guessedNumber = nil
+            isResultPresented = false
             if text.isEmpty { return }
             if Int(text) ?? 0 < 5 { return }
             maxNumber = Int(text) ?? 0
@@ -57,6 +63,20 @@ extension IGuessYourNumberView {
                 for number in 0..<numberTemplates {
                     arrayNumbers.append( number )
                 }
+        }
+
+        // true si hay hojas y todas tienen respuesta Sí o No.
+        var allAnswered: Bool {
+            !arrayNumbers.isEmpty && arrayNumbers.allSatisfy { templateAnswers[$0] != nil }
+        }
+
+        // Suma 1 << k por cada hoja k respondida con Sí.
+        func guess() {
+            let sum = templateAnswers
+                .filter { $0.value }
+                .reduce(0) { $0 + (1 << $1.key) }
+            guessedNumber = (maxNumber >= 1 && (1...maxNumber).contains(sum)) ? sum : nil
+            isResultPresented = true
         }
 
         // Números de 1...maxNumber con el bit `template` encendido, en orden ascendente.
