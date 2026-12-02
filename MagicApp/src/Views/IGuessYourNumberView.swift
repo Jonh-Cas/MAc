@@ -91,6 +91,22 @@ struct IGuessYourNumberView: View {
 
                     }
                     .padding(.top, 20)
+
+                    Button {
+                        viewModel.guess()
+                    } label: {
+                        Text("Adivinar")
+                            .font(.system(size: 20))
+                            .fontWeight(.bold)
+                            .foregroundColor(.white)
+                            .frame(maxWidth: .infinity, maxHeight: 50 )
+                    }
+                    .background(Color.blue)
+                    .frame( maxWidth: size.width * 0.8, maxHeight: 50 )
+                    .cornerRadius(10)
+                    .padding(.top, 20)
+                    .disabled(!viewModel.allAnswered)
+                    .opacity(viewModel.allAnswered ? 1 : 0.5)
                 }
                 
                 
