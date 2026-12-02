@@ -10,11 +10,6 @@ import SwiftUI
 struct HomeView: View {
     
     let size = FrameSize()
-    let homeButtons: [HomeButtonStyle] = [
-        HomeButtonStyle(color: "#F62A00", text: "descMindNumber".localized, icon: "brain.fill", route: .iGuessYourNumber),
-        HomeButtonStyle(color: "#00293C", text: "wdPoker".localized, icon: "suit.diamond.fill", route: .home),
-        HomeButtonStyle(color: "#F62A00", text: "descFacedetection".localized, icon: "face.dashed", route: .faceDetection)
-    ]
     @EnvironmentObject var mainNavigationViewModel: MainNavigationViewModel
     @State var isRunning = false
     @State var secondsRemaining: Int = 59
@@ -56,8 +51,6 @@ struct HomeView: View {
                         .cornerRadius(10)
                     }
                 }
-                
-                TimerView(totalSeconds: 120)
                 
             }
             .safeAreaPadding(.top, size.height * 0.05)
