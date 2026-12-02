@@ -27,15 +27,17 @@ struct NumberPickerSheet: View {
                 .fontWeight(.bold)
             }
 
-            LazyVGrid(columns: columns, spacing: 12) {
-                ForEach(numbers, id: \.self) { number in
-                    Text("\(number)")
-                        .font(.system(size: 20))
-                        .fontWeight(.bold)
-                        .foregroundStyle(.black)
-                        .frame(maxWidth: .infinity, minHeight: 50)
-                        .background(Color(hex: "#E5E5EA"))
-                        .cornerRadius(10)
+            ScrollView {
+                LazyVGrid(columns: columns, spacing: 12) {
+                    ForEach(numbers, id: \.self) { number in
+                        Text("\(number)")
+                            .font(.system(size: 20))
+                            .fontWeight(.bold)
+                            .foregroundStyle(.black)
+                            .frame(maxWidth: .infinity, minHeight: 50)
+                            .background(Color(hex: "#E5E5EA"))
+                            .cornerRadius(10)
+                    }
                 }
             }
 
@@ -43,8 +45,6 @@ struct NumberPickerSheet: View {
                 answerButton(title: "Sí", color: .green) { onAnswer(true) }
                 answerButton(title: "No", color: .red) { onAnswer(false) }
             }
-
-            Spacer()
         }
         .padding(20)
     }
