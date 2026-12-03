@@ -12,6 +12,10 @@ struct BlackJackView: View {
     @StateObject var viewModel = BlackJackViewModel()
     let size = FrameSize()
 
+    private let gold = Color(hex: "#D4AF37")
+    private let feltTop = Color(hex: "#1B5E3F")
+    private let feltBottom = Color(hex: "#062818")
+
     private var isPlayerTurn: Bool { viewModel.phase == .playerTurn }
 
     private var outcome: BlackJackViewModel.Outcome? {
@@ -21,8 +25,13 @@ struct BlackJackView: View {
 
     var body: some View {
         ZStack {
-            Color(hex: "#0B3D2E")
-                .ignoresSafeArea()
+            RadialGradient(
+                colors: [feltTop, feltBottom],
+                center: .center,
+                startRadius: 50,
+                endRadius: size.height * 0.6
+            )
+            .ignoresSafeArea()
 
             VStack(spacing: 20) {
                 scoreboard
@@ -38,8 +47,13 @@ struct BlackJackView: View {
 
                 if let outcome {
                     Text(outcome.title)
-                        .font(.system(size: 28, weight: .bold))
-                        .foregroundColor(.white)
+                        .font(.system(size: 30, weight: .bold, design: .serif))
+                        .foregroundColor(gold)
+                        .padding(.horizontal, 24)
+                        .padding(.vertical, 10)
+                        .background(Color.black.opacity(0.35))
+                        .overlay(Capsule().stroke(gold, lineWidth: 1.5))
+                        .clipShape(Capsule())
                 }
 
                 Spacer()
@@ -67,15 +81,18 @@ struct BlackJackView: View {
 
     private var scoreboard: some View {
         Text("Ganadas \(viewModel.wins) · Perdidas \(viewModel.losses) · Empates \(viewModel.pushes)")
-            .font(.system(size: 16, weight: .semibold))
-            .foregroundColor(.white)
+            .font(.system(size: 16, weight: .semibold, design: .serif))
+            .foregroundColor(gold)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .overlay(Capsule().stroke(gold.opacity(0.6), lineWidth: 1))
     }
 
     private func handSection(title: String, value: Int, cards: [Card], hidesSecondCard: Bool) -> some View {
         VStack(spacing: 10) {
             Text("\(title): \(value)")
-                .font(.system(size: 20, weight: .bold))
-                .foregroundColor(.white)
+                .font(.system(size: 20, weight: .bold, design: .serif))
+                .foregroundColor(gold)
 
             HStack(spacing: -30) {
                 ForEach(Array(cards.enumerated()), id: \.element.id) { index, card in
@@ -83,6 +100,8 @@ struct BlackJackView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 80)
+                        .clipShape(RoundedRectangle(cornerRadius: 6))
+                        .shadow(color: .black.opacity(0.5), radius: 4, x: 2, y: 3)
                 }
             }
             .frame(height: 120)
@@ -107,12 +126,13 @@ struct BlackJackView: View {
     private func actionButton(_ title: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 20, weight: .bold))
-                .foregroundColor(.white)
+                .font(.system(size: 20, weight: .bold, design: .serif))
+                .foregroundColor(gold)
                 .frame(maxWidth: .infinity, minHeight: 50)
         }
-        .background(Color.blue)
-        .cornerRadius(10)
+        .background(Color.black.opacity(0.35))
+        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .overlay(RoundedRectangle(cornerRadius: 10).stroke(gold, lineWidth: 1.5))
     }
 }
 
