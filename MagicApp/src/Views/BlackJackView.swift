@@ -14,7 +14,7 @@ struct BlackJackView: View {
 
     private var isPlayerTurn: Bool { viewModel.phase == .playerTurn }
 
-    private var outcome: BlackJackViewModel.Outcome? {
+    private var outcome: BlackJackOutcome? {
         if case .finished(let outcome) = viewModel.phase { return outcome }
         return nil
     }

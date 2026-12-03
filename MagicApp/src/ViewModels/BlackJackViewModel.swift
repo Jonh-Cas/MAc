@@ -26,27 +26,7 @@ extension BlackJackView {
         enum Phase: Equatable {
             case playerTurn
             case dealerTurn
-            case finished(Outcome)
-        }
-
-        enum Outcome: Equatable {
-            case playerBlackjack
-            case playerWin
-            case dealerBust
-            case playerBust
-            case dealerWin
-            case push
-
-            var title: String {
-                switch self {
-                case .playerBlackjack: return "¡Blackjack!"
-                case .playerWin: return "¡Ganaste!"
-                case .dealerBust: return "El crupier se pasó"
-                case .playerBust: return "Te pasaste"
-                case .dealerWin: return "Perdiste"
-                case .push: return "Empate"
-                }
-            }
+            case finished(BlackJackOutcome)
         }
 
         // MARK: - Acciones
@@ -172,7 +152,7 @@ extension BlackJackView {
             }
         }
 
-        private func finish(_ outcome: Outcome) {
+        private func finish(_ outcome: BlackJackOutcome) {
             phase = .finished(outcome)
             switch outcome {
             case .playerBlackjack, .playerWin, .dealerBust:
