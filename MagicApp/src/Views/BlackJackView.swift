@@ -65,7 +65,13 @@ struct BlackJackView: View {
                     hidesSecondCard: false
                 )
 
-                controls
+                BlackJackControlsView(
+                    isPlayerTurn: isPlayerTurn,
+                    isFinished: outcome != nil,
+                    onHit: viewModel.hit,
+                    onStand: viewModel.stand,
+                    onNewHand: viewModel.newHand
+                )
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 40)
@@ -73,23 +79,6 @@ struct BlackJackView: View {
         .onAppear {
             if viewModel.playerCards.isEmpty {
                 viewModel.newHand()
-            }
-        }
-    }
-
-    // MARK: - Subvistas
-
-    private var controls: some View {
-        VStack(spacing: 12) {
-            HStack(spacing: 12) {
-                GoldButton(title: "Pedir") { viewModel.hit() }
-                GoldButton(title: "Plantarse") { viewModel.stand() }
-            }
-            .disabled(!isPlayerTurn)
-            .opacity(isPlayerTurn ? 1 : 0.5)
-
-            if outcome != nil {
-                GoldButton(title: "Nueva mano") { viewModel.newHand() }
             }
         }
     }
