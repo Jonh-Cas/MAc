@@ -15,19 +15,13 @@ extension BlackJackView {
         @Published var dealerCards: [Card] = []
         // true mientras la segunda carta del crupier está boca abajo.
         @Published var isDealerCardHidden: Bool = true
-        @Published var phase: Phase = .playerTurn
+        @Published var phase: BlackJackPhase = .playerTurn
         @Published var wins: Int = 0
         @Published var losses: Int = 0
         @Published var pushes: Int = 0
         private var deck: [Card] = []
         // Pausa entre cartas del crupier, en segundos.
         private let dealerDelay: TimeInterval = 0.6
-
-        enum Phase: Equatable {
-            case playerTurn
-            case dealerTurn
-            case finished(BlackJackOutcome)
-        }
 
         // MARK: - Acciones
 
