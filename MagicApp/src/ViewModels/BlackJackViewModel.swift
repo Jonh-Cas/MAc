@@ -5,7 +5,7 @@
 //  Created by Jonathan Casillas Mora on 02/12/26.
 //
 
-import Foundation
+import SwiftUI
 
 extension BlackJackView {
 
@@ -56,25 +56,29 @@ extension BlackJackView {
             deck = Suit.allCases.flatMap { suit in
                 Rank.allCases.map { Card(rank: $0, suit: suit) }
             }.shuffled()
-            playerCards = []
-            dealerCards = []
             isDealerCardHidden = true
             phase = .playerTurn
 
-            playerCards.append(drawCard())
-            dealerCards.append(drawCard())
-            playerCards.append(drawCard())
-            dealerCards.append(drawCard())
+            withAnimation(.easeOut(duration: 0.4)) {
+                playerCards = []
+                dealerCards = []
+                playerCards.append(drawCard())
+                dealerCards.append(drawCard())
+                playerCards.append(drawCard())
+                dealerCards.append(drawCard())
+            }
 
             checkNaturals()
         }
 
         func hit() {
             guard phase == .playerTurn else { return }
-            playerCards.append(drawCard())
+            withAnimation(.easeOut(duration: 0.4)) {
+                playerCards.append(drawCard())
+            }
             let total = value(of: playerCards)
             if total > 21 {
-                isDealerCardHidden = false
+                revealDealerCard()
                 finish(.playerBust)
             } else if total == 21 {
                 stand()
@@ -84,7 +88,7 @@ extension BlackJackView {
         func stand() {
             guard phase == .playerTurn else { return }
             phase = .dealerTurn
-            isDealerCardHidden = false
+            revealDealerCard()
             playDealerStep()
         }
 
@@ -113,6 +117,13 @@ extension BlackJackView {
 
         // MARK: - Lógica interna
 
+        // Voltea la carta oculta del crupier con animación.
+        private func revealDealerCard() {
+            withAnimation(.easeInOut(duration: 0.5)) {
+                isDealerCardHidden = false
+            }
+        }
+
         private func drawCard() -> Card {
             deck.removeLast()
         }
@@ -121,7 +132,7 @@ extension BlackJackView {
             let playerNatural = value(of: playerCards) == 21
             let dealerNatural = value(of: dealerCards) == 21
             guard playerNatural || dealerNatural else { return }
-            isDealerCardHidden = false
+            revealDealerCard()
             if playerNatural && dealerNatural {
                 finish(.push)
             } else if playerNatural {
@@ -137,7 +148,9 @@ extension BlackJackView {
             if value(of: dealerCards) < 17 {
                 DispatchQueue.main.asyncAfter(deadline: .now() + dealerDelay) { [weak self] in
                     guard let self, self.phase == .dealerTurn else { return }
-                    self.dealerCards.append(self.drawCard())
+                    withAnimation(.easeOut(duration: 0.4)) {
+                        self.dealerCards.append(self.drawCard())
+                    }
                     self.playDealerStep()
                 }
             } else {

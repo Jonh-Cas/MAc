@@ -96,16 +96,33 @@ struct BlackJackView: View {
 
             HStack(spacing: -30) {
                 ForEach(Array(cards.enumerated()), id: \.element.id) { index, card in
-                    Image(hidesSecondCard && index == 1 ? "red_back" : card.imageName)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 80)
-                        .clipShape(RoundedRectangle(cornerRadius: 6))
-                        .shadow(color: .black.opacity(0.5), radius: 4, x: 2, y: 3)
+                    cardView(card, isFaceDown: hidesSecondCard && index == 1)
+                        .transition(.move(edge: .top).combined(with: .opacity))
                 }
             }
             .frame(height: 120)
         }
+    }
+
+    // Carta con volteo sobre el eje Y: boca abajo muestra red_back.
+    private func cardView(_ card: Card, isFaceDown: Bool) -> some View {
+        ZStack {
+            cardImage(card.imageName)
+                .opacity(isFaceDown ? 0 : 1)
+            cardImage("red_back")
+                .opacity(isFaceDown ? 1 : 0)
+                .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
+        }
+        .rotation3DEffect(.degrees(isFaceDown ? 180 : 0), axis: (x: 0, y: 1, z: 0))
+    }
+
+    private func cardImage(_ name: String) -> some View {
+        Image(name)
+            .resizable()
+            .scaledToFit()
+            .frame(width: 80)
+            .clipShape(RoundedRectangle(cornerRadius: 6))
+            .shadow(color: .black.opacity(0.5), radius: 4, x: 2, y: 3)
     }
 
     private var controls: some View {
