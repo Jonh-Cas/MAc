@@ -62,3 +62,10 @@ extension UIColor {
         )
     }
 }
+
+// Colores de la mesa de Blackjack.
+extension Color {
+    static let casinoGold = Color(hex: "#D4AF37")
+    static let feltTop = Color(hex: "#1B5E3F")
+    static let feltBottom = Color(hex: "#062818")
+}
