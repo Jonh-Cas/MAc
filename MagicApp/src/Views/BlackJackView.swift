@@ -92,7 +92,7 @@ struct BlackJackView: View {
 
             HStack(spacing: -30) {
                 ForEach(Array(cards.enumerated()), id: \.element.id) { index, card in
-                    cardView(card, isFaceDown: hidesSecondCard && index == 1)
+                    PlayingCardView(card: card, isFaceDown: hidesSecondCard && index == 1)
                         .transition(.move(edge: .top).combined(with: .opacity))
                 }
             }
@@ -100,52 +100,19 @@ struct BlackJackView: View {
         }
     }
 
-    // Carta con volteo sobre el eje Y: boca abajo muestra red_back.
-    private func cardView(_ card: Card, isFaceDown: Bool) -> some View {
-        ZStack {
-            cardImage(card.imageName)
-                .opacity(isFaceDown ? 0 : 1)
-            cardImage("red_back")
-                .opacity(isFaceDown ? 1 : 0)
-                .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
-        }
-        .rotation3DEffect(.degrees(isFaceDown ? 180 : 0), axis: (x: 0, y: 1, z: 0))
-    }
-
-    private func cardImage(_ name: String) -> some View {
-        Image(name)
-            .resizable()
-            .scaledToFit()
-            .frame(width: 80)
-            .clipShape(RoundedRectangle(cornerRadius: 6))
-            .shadow(color: .black.opacity(0.5), radius: 4, x: 2, y: 3)
-    }
-
     private var controls: some View {
         VStack(spacing: 12) {
             HStack(spacing: 12) {
-                actionButton("Pedir") { viewModel.hit() }
-                actionButton("Plantarse") { viewModel.stand() }
+                GoldButton(title: "Pedir") { viewModel.hit() }
+                GoldButton(title: "Plantarse") { viewModel.stand() }
             }
             .disabled(!isPlayerTurn)
             .opacity(isPlayerTurn ? 1 : 0.5)
 
             if outcome != nil {
-                actionButton("Nueva mano") { viewModel.newHand() }
+                GoldButton(title: "Nueva mano") { viewModel.newHand() }
             }
         }
-    }
-
-    private func actionButton(_ title: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Text(title)
-                .font(.system(size: 20, weight: .bold, design: .serif))
-                .foregroundColor(Color.casinoGold)
-                .frame(maxWidth: .infinity, minHeight: 50)
-        }
-        .background(Color.black.opacity(0.35))
-        .clipShape(RoundedRectangle(cornerRadius: 10))
-        .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.casinoGold, lineWidth: 1.5))
     }
 }
 
