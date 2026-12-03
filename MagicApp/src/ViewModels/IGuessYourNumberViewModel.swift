@@ -85,6 +85,22 @@ extension IGuessYourNumberView {
             guessedNumber = nil
         }
 
+        // true si hay algo que limpiar: texto en el TextInput u hojas creadas.
+        var canReset: Bool {
+            !text.isEmpty || !arrayNumbers.isEmpty
+        }
+
+        // Devuelve la pantalla al estado inicial: sin texto, hojas, respuestas ni resultado.
+        func resetAll() {
+            text = ""
+            arrayNumbers = []
+            templateAnswers = [:]
+            maxNumber = 0
+            numberTemplates = 0
+            guessedNumber = nil
+            isResultPresented = false
+        }
+
         // Números de 1...maxNumber con el bit `template` encendido, en orden ascendente.
         func numbers(for template: Int) -> [Int] {
             guard maxNumber >= 1 else { return [] }

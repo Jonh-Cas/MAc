@@ -63,7 +63,23 @@ struct IGuessYourNumberView: View {
                 .frame( maxWidth: size.width * 0.8, maxHeight: 50 )
                 .cornerRadius(10)
                 .padding(.top, 20)
-                
+
+                Button {
+                    viewModel.resetAll()
+                } label: {
+                   Text("Limpiar")
+                        .font(.system(size: 20))
+                        .fontWeight(.bold)
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity, maxHeight: 50 )
+                }
+                .background(Color.red)
+                .frame( maxWidth: size.width * 0.8, maxHeight: 50 )
+                .cornerRadius(10)
+                .padding(.top, 10)
+                .disabled(!viewModel.canReset)
+                .opacity(viewModel.canReset ? 1 : 0.5)
+
                 if !viewModel.arrayNumbers.isEmpty {
                     LazyVGrid(columns: greedThreeColumns ) {
                         ForEach(viewModel.arrayNumbers, id: \.self) { number in
