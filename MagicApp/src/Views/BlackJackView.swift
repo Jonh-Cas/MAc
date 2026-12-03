@@ -32,7 +32,7 @@ struct BlackJackView: View {
             VStack(spacing: 20) {
                 scoreboard
 
-                handSection(
+                HandView(
                     title: "Crupier",
                     value: viewModel.dealerVisibleValue,
                     cards: viewModel.dealerCards,
@@ -54,7 +54,7 @@ struct BlackJackView: View {
 
                 Spacer()
 
-                handSection(
+                HandView(
                     title: "Tú",
                     value: viewModel.playerValue,
                     cards: viewModel.playerCards,
@@ -82,22 +82,6 @@ struct BlackJackView: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
             .overlay(Capsule().stroke(Color.casinoGold.opacity(0.6), lineWidth: 1))
-    }
-
-    private func handSection(title: String, value: Int, cards: [Card], hidesSecondCard: Bool) -> some View {
-        VStack(spacing: 10) {
-            Text("\(title): \(value)")
-                .font(.system(size: 20, weight: .bold, design: .serif))
-                .foregroundColor(Color.casinoGold)
-
-            HStack(spacing: -30) {
-                ForEach(Array(cards.enumerated()), id: \.element.id) { index, card in
-                    PlayingCardView(card: card, isFaceDown: hidesSecondCard && index == 1)
-                        .transition(.move(edge: .top).combined(with: .opacity))
-                }
-            }
-            .frame(height: 120)
-        }
     }
 
     private var controls: some View {
