@@ -14,4 +14,5 @@ enum Route: Hashable {
     case home
     case iGuessYourNumber
     case faceDetection
+    case blackJack
 }

@@ -33,7 +33,10 @@ struct MainNavigationView: View {
                         
                     case .faceDetection:
                         FaceDetectionView()
-                        
+
+                    case .blackJack:
+                        BlackJackView()
+
                     }
                     
                 }

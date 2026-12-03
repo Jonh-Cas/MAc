@@ -7,6 +7,6 @@
 
 let homeButtons: [HomeButtonStyle] = [
     HomeButtonStyle(color: "#F62A00", text: "descMindNumber".localized, icon: "brain.fill", route: .iGuessYourNumber),
-    HomeButtonStyle(color: "#00293C", text: "wdPoker".localized, icon: "suit.diamond.fill", route: .home),
+    HomeButtonStyle(color: "#00293C", text: "wdPoker".localized, icon: "suit.spade.fill", route: .blackJack),
     HomeButtonStyle(color: "#F62A00", text: "descFacedetection".localized, icon: "face.dashed", route: .faceDetection)
 ]
