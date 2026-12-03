@@ -30,7 +30,11 @@ struct BlackJackView: View {
             .ignoresSafeArea()
 
             VStack(spacing: 20) {
-                scoreboard
+                ScoreboardView(
+                    wins: viewModel.wins,
+                    losses: viewModel.losses,
+                    pushes: viewModel.pushes
+                )
 
                 HandView(
                     title: "Crupier",
@@ -74,15 +78,6 @@ struct BlackJackView: View {
     }
 
     // MARK: - Subvistas
-
-    private var scoreboard: some View {
-        Text("Ganadas \(viewModel.wins) · Perdidas \(viewModel.losses) · Empates \(viewModel.pushes)")
-            .font(.system(size: 16, weight: .semibold, design: .serif))
-            .foregroundColor(Color.casinoGold)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
-            .overlay(Capsule().stroke(Color.casinoGold.opacity(0.6), lineWidth: 1))
-    }
 
     private var controls: some View {
         VStack(spacing: 12) {
