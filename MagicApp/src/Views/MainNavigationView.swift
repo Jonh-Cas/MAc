@@ -1,5 +1,5 @@
 //
-//  MainNavigation.swift
+//  MainNavigationView.swift
 //  MagicApp
 //
 //  Created by Jonathan Casillas on 25/05/25.
